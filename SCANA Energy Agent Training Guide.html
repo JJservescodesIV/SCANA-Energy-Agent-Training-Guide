@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCANA Energy Agent Training Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff7b7b 0%, #667eea 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .section-header:hover {
+            background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+        }
+
+        .section-header h2 {
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-icon {
+            font-size: 1.8em;
+            margin-right: 15px;
+        }
+
+        .expand-icon {
+            font-size: 1.5em;
+            transition: transform 0.3s ease;
+        }
+
+        .section-content {
+            background: #f8f9ff;
+            padding: 30px;
+            display: none;
+        }
+
+        .section.active .section-content {
+            display: block;
+        }
+
+        .section.active .expand-icon {
+            transform: rotate(180deg);
+        }
+
+        .visual-element {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .flow-step {
+            flex: 1;
+            min-width: 150px;
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .flow-step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .flow-step-icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+            color: #667eea;
+        }
+
+        .flow-step h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .flow-step p {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .rate-option {
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .rate-option:hover {
+            transform: translateY(-3px);
+        }
+
+        .fixed-rate {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        .variable-rate {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: white;
+        }
+
+        .rate-icon {
+            font-size: 4em;
+            margin-bottom: 15px;
+        }
+
+        .glossary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .term {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .term:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+
+        .term-icon {
+            font-size: 2.5em;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .qa-item {
+            background: white;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .qa-item:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+
+        .qa-question {
+            padding: 20px;
+            background: #667eea;
+            color: white;
+            font-weight: bold;
+        }
+
+        .qa-answer {
+            padding: 20px;
+            display: none;
+        }
+
+        .qa-item.active .qa-answer {
+            display: block;
+        }
+
+        .best-practices {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .practice {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .practice:hover {
+            transform: translateY(-3px);
+        }
+
+        .practice-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+            color: #667eea;
+        }
+
+        /* Flyout Panel Styles */
+        .flyout-panel {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.3);
+            transition: right 0.3s ease;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .flyout-panel.active {
+            right: 0;
+        }
+
+        .flyout-header {
+            background: #667eea;
+            color: white;
+            padding: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1001;
+        }
+
+        .flyout-content {
+            padding: 20px;
+        }
+
+        .close-flyout {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5em;
+            cursor: pointer;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            z-index: 999;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        .script-box {
+            background: #f0f7ff;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .tip-box {
+            background: #fff7e6;
+            border-left: 4px solid #ff9800;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .flyout-panel {
+                width: 100%;
+                right: -100%;
+            }
+            
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔥 Natural Gas Pricing Mastery Guide</h1>
+            <p>Your Complete Resource for Customer Conversations & Market Understanding</p>
+        </div>
+
+        <div class="main-content">
+            <!-- Section 1: Journey of Natural Gas -->
+            <div class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2><span class="section-icon">⛽</span>The Journey of Natural Gas</h2>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="visual-element">
+                        <div class="flow-step" onclick="openFlyout('gas-production')">
+                            <div class="flow-step-icon">🏭</div>
+                            <h3>Production</h3>
+                            <p>Where it all begins</p>
+                        </div>
+                        <div class="flow-step" onclick="openFlyout('wholesale-market')">
+                            <div class="flow-step-icon">📈</div>
+                            <h3>Wholesale Market</h3>
+                            <p>Supply & demand dynamics</p>
+                        </div>
+                        <div class="flow-step" onclick="openFlyout('transportation')">
+                            <div class="flow-step-icon">🚛</div>
+                            <h3>Transportation</h3>
+                            <p>Pipeline networks</p>
+                        </div>
+                        <div class="flow-step" onclick="openFlyout('storage')">
+                            <div class="flow-step-icon">⛽</div>
+                            <h3>Storage</h3>
+                            <p>Underground reserves</p>
+                        </div>
+                        <div class="flow-step" onclick="openFlyout('delivery')">
+                            <div class="flow-step-icon">🏠</div>
+                            <h3>Your Home</h3>
+                            <p>Final delivery</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Rate Options -->
+            <div class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2><span class="section-icon">⚖️</span>Fixed vs. Variable Rate Plans</h2>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="comparison">
+                        <div class="rate-option fixed-rate" onclick="openFlyout('fixed-rate')">
+                            <div class="rate-icon">🔒</div>
+                            <h3>Fixed-Rate Plan</h3>
+                            <p>Locked-in pricing for budget certainty</p>
+                        </div>
+                        <div class="rate-option variable-rate" onclick="openFlyout('variable-rate')">
+                            <div class="rate-icon">📊</div>
+                            <h3>Variable-Rate Plan</h3>
+                            <p>Market-based pricing with flexibility</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 3: Key Terms -->
+            <div class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2><span class="section-icon">📚</span>Essential Terminology</h2>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="glossary">
+                        <div class="term" onclick="openFlyout('henry-hub')">
+                            <div class="term-icon">📊</div>
+                            <h3>Henry Hub Price</h3>
+                            <p>U.S. benchmark pricing</p>
+                        </div>
+                        <div class="term" onclick="openFlyout('lng')">
+                            <div class="term-icon">🚢</div>
+                            <h3>LNG</h3>
+                            <p>Liquefied Natural Gas</p>
+                        </div>
+                        <div class="term" onclick="openFlyout('pipeline-costs')">
+                            <div class="term-icon">🔧</div>
+                            <h3>Pipeline Costs</h3>
+                            <p>Transportation fees</p>
+                        </div>
+                        <div class="term" onclick="openFlyout('storage-levels')">
+                            <div class="term-icon">📦</div>
+                            <h3>Storage Levels</h3>
+                            <p>Underground reserves</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 4: Customer Q&A -->
+            <div class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2><span class="section-icon">❓</span>Common Customer Questions</h2>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="qa-item" onclick="openFlyout('high-bills-low-news')">
+                        <div class="qa-question">
+                            "I saw gas prices are low in the news. Why is my bill still high?"
+                        </div>
+                    </div>
+                    <div class="qa-item" onclick="openFlyout('scana-vs-others')">
+                        <div class="qa-question">
+                            "Why is SCANA Energy's rate higher than another company's?"
+                        </div>
+                    </div>
+                    <div class="qa-item" onclick="openFlyout('us-production-high-prices')">
+                        <div class="qa-question">
+                            "Why are rates high when the U.S. produces so much gas?"
+                        </div>
+                    </div>
+                    <div class="qa-item" onclick="openFlyout('variable-rate-increase')">
+                        <div class="qa-question">
+                            "Why did my rate go up this month?" (Variable Rate)
+                        </div>
+                    </div>
+                    <div class="qa-item" onclick="openFlyout('rates-go-down')">
+                        <div class="qa-question">
+                            "Will rates go down soon?"
+                        </div>
+                    </div>
+                    <div class="qa-item" onclick="openFlyout('why-stay-scana')">
+                        <div class="qa-question">
+                            "Why should I stay with SCANA Energy?"
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 5: Best Practices -->
+            <div class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2><span class="section-icon">⭐</span>Agent Best Practices</h2>
+                    <span class="expand-icon">▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="best-practices">
+                        <div class="practice" onclick="openFlyout('empathy')">
+                            <div class="practice-icon">❤️</div>
+                            <h3>Lead with Empathy</h3>
+                            <p>Understanding first</p>
+                        </div>
+                        <div class="practice" onclick="openFlyout('simplicity')">
+                            <div class="practice-icon">💡</div>
+                            <h3>Speak Plainly</h3>
+                            <p>Clear communication</p>
+                        </div>
+                        <div class="practice" onclick="openFlyout('value')">
+                            <div class="practice-icon">🏆</div>
+                            <h3>Highlight Value</h3>
+                            <p>SCANA's strengths</p>
+                        </div>
+                        <div class="practice" onclick="openFlyout('solutions')">
+                            <div class="practice-icon">🔧</div>
+                            <h3>Offer Solutions</h3>
+                            <p>Empower customers</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" onclick="closeFlyout()"></div>
+
+    <!-- Flyout Panel -->
+    <div class="flyout-panel" id="flyout-panel">
+        <div class="flyout-header">
+            <h2 id="flyout-title">Information Panel</h2>
+            <button class="close-flyout" onclick="closeFlyout()">×</button>
+        </div>
+        <div class="flyout-content" id="flyout-content">
+            <!-- Dynamic content loaded here -->
+        </div>
+    </div>
+
+    <script>
+        function toggleSection(header) {
+            const section = header.parentElement;
+            section.classList.toggle('active');
+        }
+
+        function openFlyout(contentId) {
+            const flyout = document.getElementById('flyout-panel');
+            const overlay = document.querySelector('.overlay');
+            const title = document.getElementById('flyout-title');
+            const content = document.getElementById('flyout-content');
+
+            // Set content based on ID
+            const contentData = getFlyoutContent(contentId);
+            title.textContent = contentData.title;
+            content.innerHTML = contentData.content;
+
+            flyout.classList.add('active');
+            overlay.classList.add('active');
+        }
+
+        function closeFlyout() {
+            const flyout = document.getElementById('flyout-panel');
+            const overlay = document.querySelector('.overlay');
+            flyout.classList.remove('active');
+            overlay.classList.remove('active');
+        }
+
+        function getFlyoutContent(id) {
+            const content = {
+                'gas-production': {
+                    title: '🏭 Natural Gas Production',
+                    content: `
+                        <h3>What Agents Need to Know:</h3>
+                        <p>Natural gas is extracted from underground reserves through drilling and fracking. The U.S. is now the world's largest producer.</p>
+                        
+                        <div class="script-box">
+                            <h4>Customer Script:</h4>
+                            <p>"Natural gas starts at production sites, mainly in states like Texas, Pennsylvania, and North Dakota. These wells extract gas from deep underground formations."</p>
+                        </div>
+
+                        <div class="tip-box">
+                            <h4>Key Points:</h4>
+                            <ul>
+                                <li>U.S. produces about 40 trillion cubic feet annually</li>
+                                <li>Production costs affect wholesale prices</li>
+                                <li>Weather and demand influence production decisions</li>
+                            </ul>
+                        </div>
+                    `
+                },
+                'wholesale-market': {
+                    title: '📈 Wholesale Market Dynamics',
+                    content: `
+                        <h3>Market Forces at Work:</h3>
+                        <p>The wholesale market is where natural gas is bought and sold in large quantities. Prices change constantly based on supply, demand, and external factors.</p>
+                        
+                        <div class="script-box">
+                            <h4>Customer Script:</h4>
+                            <p>"Think of the wholesale market like a stock exchange for natural gas. Prices go up and down based on how much gas is available and how much people need. Weather, global events, and seasonal demand all play a role."</p>
+                        </div>
+
+                        <div class="tip-box">
+                            <h4>Price Influencers:</h4>
+                            <ul>
+                                <li><strong>Weather:</strong> Cold snaps increase heating demand</li>
+                                <li><strong>Storage Levels:</strong> Low inventory drives prices up</li>
+                                <li><strong>Global Events:</strong> Geopolitical tensions affect supply</li>
+                                <li><strong>Economic Activity:</strong> Industrial demand impacts pricing</li>
+                                <li><strong>LNG Exports:</strong> International demand affects domestic prices</li>
+                            </ul>
+                        </div>
+                    `
+                },
+                'fixed-rate': {
+                    title: '🔒 Fixed-Rate Plans Explained',
+                    content: `
+                        <h3>Perfect for Budget-Conscious Customers:</h3>
+                        
+                        <div class="script-box">
+                            <h4>Customer Benefits Script:</h4>
+                            <p>"With a fixed-rate plan, you lock in your rate for the entire contract term - usually 12 months. This means your rate won't change even if market prices go up. It's like getting a guaranteed price at the gas pump for a whole year."</p>
+                        </div>
+
+                        <h4>When to Recommend Fixed Rate:</h4>
+                        <ul>
+                            <li>Customer wants predictable monthly bills</li>
+                            <li>Market prices are currently favorable</li>
+                            <li>Customer is on a tight budget</li>
+                            <li>Customer prefers stability over potential savings</li>
+                        </ul>
+
+                        <div class="tip-box">
+                            <h4>Objection Handling:</h4>
+                            <p><strong>Customer:</strong> "The fixed rate seems high compared to variable."</p>
+                            <p><strong>Response:</strong> "That's the premium you pay for price protection. If market prices increase during your term, you'll save money. It's insurance against volatility."</p>
+                        </div>
+                    `
+                },
+                'variable-rate': {
+                    title: '📊 Variable-Rate Plans Explained',
+                    content: `
+                        <h3>For Customers Who Want Market Flexibility:</h3>
+                        
+                        <div class="script-box">
+                            <h4>Customer Benefits Script:</h4>
+                            <p>"Variable rates change monthly based on current market conditions. When wholesale prices drop, your rate drops too. It's like having your rate automatically adjust to market conditions."</p>
+                        </div>
+
+                        <h4>When to Recommend Variable Rate:</h4>
+                        <ul>
+                            <li>Customer comfortable with price fluctuations</li>
+                            <li>Market trend is generally downward</li>
+                            <li>Customer wants potential for savings</li>
+                            <li>Customer prefers no long-term commitment</li>
+                        </ul>
+
+                        <div class="tip-box">
+                            <h4>Important Warnings:</h4>
+                            <p>Always explain that rates can increase significantly during high-demand periods (winter) or market disruptions. Some customers may see bill shock during volatile periods.</p>
+                        </div>
+
+                        <div class="script-box">
+                            <h4>Setting Expectations:</h4>
+                            <p>"With variable rates, your bill will change month to month. In winter months or during market disruptions, rates typically increase. In shoulder seasons, they often decrease."</p>
+                        </div>
+                    `
+                },
+                'henry-hub': {
+                    title: '📊 Henry Hub Price - The Benchmark',
+                    content: `
+                        <h3>Understanding the Foundation of Gas Pricing:</h3>
+                        <p>Henry Hub is a distribution hub in Louisiana that serves as the official delivery location for natural gas futures contracts. It's the benchmark price for natural gas in North America.</p>
+                        
+                        <div class="script-box">
+                            <h4>Customer Explanation:</h4>
+                            <p>"Henry Hub is like the 'base price' of natural gas - similar to how crude oil has a base price. But just like when you buy gasoline, the price at the pump includes additional costs like refining, transportation, and taxes. Your natural gas rate includes the Henry Hub price plus transportation, storage, and delivery costs."</p>
+                        </div>
+
+                        <div class="tip-box">
+                            <h4>Key Teaching Points:</h4>
+                            <ul>
+                                <li>Henry Hub price ≠ Customer's delivered price</li>
+                                <li>News reports typically only show Henry Hub</li>
+                                <li>Final rate includes many additional costs</li>
+                                <li>Price changes daily during trading</li>
+                            </ul>
+                        </div>
+                    `
+                },
+                'high-bills-low-news': {
+                    title: 'Why Bills Are High Despite Low News Prices',
+                    content: `
+                        <div class="script-box">
+                            <h4>Complete Customer Response:</h4>
+                            <p>"I completely understand your confusion, and this is one of our most common questions. The price you see in the news is called the Henry Hub price - that's the wholesale price of natural gas, kind of like the 'ingredient cost.' But your bill includes much more than just that base price."</p>
+                            
+                            <p>"Think of it like buying a pizza. The cost of flour, cheese, and tomatoes (the ingredients) might be low, but your final price also includes the cost of making the pizza, delivering it to your house, and the restaurant's operating costs."</p>
+                            
+                            <p>"Your natural gas rate includes:</p>
+                            <ul>
+                                <li>The wholesale gas price (Henry Hub)</li>
+                                <li>Transportation costs through pipelines</li>
+                                <li>Storage and handling fees</li>
+                                <li>Local distribution costs</li>
+                                <li>State taxes and regulatory fees</li>
+                            </ul>
+                            
+                            <p>Also, if you're using more gas during colder weather, that will increase your total bill even if rates stayed the same."</p>
+                        </div>
+
+                        <div class="tip-box">
+                            <h4>Additional Points to Make:</h4>
+                            <ul>
+                                <li>Henry Hub is just one component of pricing</li>
+                                <li>Regional supply/demand affects local pricing</li>
+                                <li>Winter heating demand drives up local rates</li>
+                                <li>Infrastructure costs are factored into rates</li>
+                            </ul>
+                        </div>
+                    `
+                },
+                'scana-vs-others': {
+                    title: 'SCANA Energy vs. Competitors',
+                    content: `
+                        <div class="script-box">
+                            <h4>Professional Response Script:</h4>
+                            <p>"That's a great question, and I appreciate you shopping around. Natural gas marketers all buy from the same wholesale market, but rates can vary based on several factors:"</p>
+                            
+                            <ul>
+                                <li><strong>Operating costs:</strong> Different companies have different overhead expenses</li>
+                                <li><strong>Service levels:</strong> Some companies invest more in customer service and support</li>
+                                <li><strong>Contract terms:</strong> Lower advertised rates might have hidden fees or automatic renewals</li>
+                                <li><strong>Promotional pricing:</strong> Some companies offer teaser rates that increase after a few months</li>
+                            </ul>
+                            
+                            <p>"At SCANA Energy, we focus on transparent pricing, reliable service, and supporting our customers with programs like budget billing and flexible payment options. We've been serving Georgia customers for over 20 years."</p>
+                        </div>
+
+                        <div class="tip-box">
+                            <h4>Value Proposition Highlights:</h4>
+                            <ul>
+                                <li>20+ years of reliable service</li>
+                                <li>No hidden fees or automatic renewals</li>
+                                <li>Budget billing available</li>
+                                <li>Local customer service</li>
+                                <li>Flexible payment arrangements</li>
+                                <li>Energy efficiency tips and support</li>
+                            </ul>
+                        </div>
+                    `
+                },
+                'empathy': {
+                    title: '❤️ Leading with Empathy',
+                    content: `
+                        <h3>The Foundation of Great Customer Service:</h3>
+                        
+                        <div class="script-box">
+                            <h4>Empathetic Opening Phrases:</h4>
+                            <ul>
+                                <li>"I completely understand your concern about your bill."</li>
+                                <li>"I can hear the frustration in your voice, and that's completely valid."</li>
+                                <li>"Many of our customers are asking the same question."</li>
+                                <li>"I would feel the same way if I were in your situation."</li>
+                                <li>"Let me help you understand what's happening with your account."</li>
+                            </ul>
+                        </div>
+
+                        <h4>Active Listening Techniques:</h4>
+                        <ul>
+                            <li><strong>Acknowledge emotions:</strong> "I can tell this is frustrating"</li>
+                            <li><strong>Paraphrase concerns:</strong> "So you're worried about the increase in your bill"</li>
+                            <li><strong>Ask clarifying questions:</strong> "Help me understand what you're most concerned about"</li>
+                            <li><strong>Validate feelings:</strong> "That's a completely reasonable concern"</li>
+                        </ul>
+
+                        <div class="tip-box">
+                            <h4>Remember:</h4>
+                            <p>Customers want to feel heard before they want to hear solutions. Take time to acknowledge their concerns before jumping into explanations.</p>
+                        </div>
+                    `
+                },
+                'solutions': {
+                    title: '🔧 Offering Customer Solutions',
+                    content: `
+                        <h3>Always End with Actionable Options:</h3>
+                        
+                        <div class="script-box">
+                            <h4>Solution-Oriented Language:</h4>
+                            <p>"Now that we've talked about what's affecting your rate, let me share some options that might help you manage your costs:"</p>
+                        </div>
+
+                        <h4>Rate Management Solutions:</h4>
+                        <ul>
+                            <li><strong>Switch to Fixed Rate:</strong> "Lock in current rate to avoid future increases"</li>
+                            <li><strong>Budget Billing:</strong> "Spread costs evenly throughout the year"</li>
+                            <li><strong>Payment Plans:</strong> "Break down large bills into manageable payments"</li>
+                        </ul>
+
+                        <h4>Usage Reduction Tips:</h4>
+                        <ul>
+                            <li>Lower thermostat by 2-3 degrees</li>
+                            <li>Seal air leaks around windows and doors</li>
+                            <li>Schedule HVAC maintenance</li>
+                            <li>Use programmable thermostats</li>
+                            <li>Close vents in unused rooms</li>
+                        </ul>
+
+                        <div class="tip-box">
+                            <h4>Follow-up Actions:</h4>
+                            <p>Always ask: "Which of these options sounds most helpful for your situation?" and "What other questions can I answer for you today?"</p>
+                        </div>
+                    `
+                }
+            };
+
+            return content[id] || {
+                title: 'Information Not Available',
+                content: '<p>Content for this section is being updated. Please check back soon.</p>'
+            };
+        }
+
+        // Auto-expand first section on load
+        document.addEventListener('DOMContentLoaded', function() {
+            const firstSection = document.querySelector('.section');
+            if (firstSection) {
+                firstSection.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>
